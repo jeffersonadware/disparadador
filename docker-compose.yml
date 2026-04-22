@@ -1,0 +1,33 @@
+services:
+  app:
+    build:
+      context: ./app
+    container_name: zapi-collector-app
+    env_file:
+      - ./app/.env
+    ports:
+      - "${APP_PORT:-3000}:3000"
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  db:
+    image: postgres:16-alpine
+    container_name: zapi-collector-db
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-zapi}
+      POSTGRES_USER: ${POSTGRES_USER:-zapi}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-zapi_pass_change_me}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./infra/postgres/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-zapi} -d ${POSTGRES_DB:-zapi}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
