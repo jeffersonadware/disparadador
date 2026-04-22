@@ -152,6 +152,30 @@ curl --request GET \
 - Nao exponha a porta do Postgres publicamente.
 - Mantenha backups do volume `postgres_data`.
 
+### Deploy rapido Ubuntu 24.04
+
+Script pronto no repositorio:
+
+- `infra/deploy/ubuntu-24.sh`
+
+Executar na VPS:
+
+```bash
+git clone https://github.com/jeffersonadware/disparadador.git
+cd disparadador
+chmod +x infra/deploy/ubuntu-24.sh
+
+DOMAIN=api.seudominio.com \
+INTERNAL_API_KEY='sua-chave-forte' \
+DB_PASSWORD='sua-senha-db-forte' \
+bash infra/deploy/ubuntu-24.sh
+```
+
+Depois do deploy:
+
+- Painel de instancias: `https://SEU_DOMINIO/instances?key=SUA_CHAVE`
+- Healthcheck: `https://SEU_DOMINIO/health`
+
 ## Referencias da doc Z-API
 
 - Webhooks (introducao): https://developer.z-api.io/en/webhooks/introduction
